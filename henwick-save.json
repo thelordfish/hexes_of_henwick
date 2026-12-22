@@ -1,21 +1,21 @@
 {
  "game": "henwick",
- "rev": 133,
- "by": "b0j85a2zdl",
- "at": 1797968074087,
+ "rev": 142,
+ "by": "9nclskmzb3",
+ "at": 1797968312812,
  "device": "computer",
  "save": {
   "xp": {
-   "Sorcery": 44076,
-   "Vitality": 14808,
+   "Sorcery": 48080,
+   "Vitality": 16148,
    "Woodcraft": 2316,
    "Cooking": 1249,
    "Foraging": 384,
    "Handicraft": 1620
   },
   "bag": {
-   "feather": 179,
-   "raw": 124,
+   "feather": 192,
+   "raw": 125,
    "log": 24,
    "meal": 8,
    "herb": 8,
@@ -35,7 +35,7 @@
   "dye": 3,
   "gold": true,
   "spell": 8,
-  "kills": 262,
+  "kills": 270,
   "own": {
    "staff": [
     0,
