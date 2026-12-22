@@ -1,0 +1,83 @@
+{
+ "game": "henwick",
+ "rev": 38,
+ "by": "hujoxbk489d",
+ "at": 1797965749869,
+ "device": "computer",
+ "save": {
+  "xp": {
+   "Sorcery": 21173,
+   "Vitality": 7112,
+   "Woodcraft": 1320,
+   "Cooking": 1219,
+   "Foraging": 272,
+   "Handicraft": 1620
+  },
+  "bag": {
+   "feather": 142,
+   "raw": 108,
+   "log": 3,
+   "meal": 8,
+   "herb": 1,
+   "tonic": 5,
+   "yew": 6,
+   "tusk": 30,
+   "hide": 30,
+   "joint": 8,
+   "roast": 32,
+   "pelt": 12,
+   "spur": 1,
+   "antler": 0
+  },
+  "q": 11,
+  "n": 1,
+  "dye": 3,
+  "gold": true,
+  "spell": 8,
+  "kills": 197,
+  "own": {
+   "staff": [
+    0,
+    1,
+    3,
+    2
+   ],
+   "robe": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "head": [
+    0,
+    1,
+    2
+   ],
+   "charm": [
+    0,
+    2,
+    1
+   ]
+  },
+  "eq": {
+   "staff": 3,
+   "robe": 3,
+   "head": 2,
+   "charm": 2
+  },
+  "bar": [
+   6,
+   7,
+   8,
+   5
+  ],
+  "learn": [
+   9,
+   4,
+   7,
+   8
+  ],
+  "felled": 1,
+  "v": 2
+ }
+}
