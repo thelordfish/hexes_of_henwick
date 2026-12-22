@@ -1,40 +1,41 @@
 {
  "game": "henwick",
- "rev": 38,
- "by": "hujoxbk489d",
- "at": 1797965749869,
+ "rev": 123,
+ "by": "7zu8e0lh6a",
+ "at": 1797967776844,
  "device": "computer",
  "save": {
   "xp": {
-   "Sorcery": 21173,
-   "Vitality": 7112,
-   "Woodcraft": 1320,
+   "Sorcery": 38118,
+   "Vitality": 12817,
+   "Woodcraft": 2316,
    "Cooking": 1219,
-   "Foraging": 272,
+   "Foraging": 384,
    "Handicraft": 1620
   },
   "bag": {
-   "feather": 142,
-   "raw": 108,
-   "log": 3,
+   "feather": 171,
+   "raw": 122,
+   "log": 25,
    "meal": 8,
-   "herb": 1,
+   "herb": 8,
    "tonic": 5,
-   "yew": 6,
-   "tusk": 30,
-   "hide": 30,
-   "joint": 8,
+   "yew": 42,
+   "tusk": 33,
+   "hide": 35,
+   "joint": 22,
    "roast": 32,
-   "pelt": 12,
+   "pelt": 24,
    "spur": 1,
-   "antler": 0
+   "antler": 0,
+   "gorse": 0
   },
-  "q": 11,
-  "n": 1,
+  "q": 15,
+  "n": 0,
   "dye": 3,
   "gold": true,
-  "spell": 8,
-  "kills": 197,
+  "spell": 11,
+  "kills": 251,
   "own": {
    "staff": [
     0,
@@ -66,8 +67,8 @@
    "charm": 2
   },
   "bar": [
-   6,
-   7,
+   10,
+   11,
    8,
    5
   ],
@@ -75,9 +76,11 @@
    9,
    4,
    7,
-   8
+   8,
+   10,
+   11
   ],
-  "felled": 1,
-  "v": 2
+  "felled": 17,
+  "v": 3
  }
 }
