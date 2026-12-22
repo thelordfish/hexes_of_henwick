@@ -721,7 +721,7 @@ function redFire(x,z){const y=ht(x,z),pool=new T.Mesh(new T.CircleGeometry(1,28)
   up+=dt*60*h;while(up>1){up--;const a=R()*TAU,q=R()*.26;spark(x+Math.cos(a)*q,y+.15+R()*.3,z+Math.sin(a)*q,(R()-.5)*.7,.7+R()*.8,(R()-.5)*.7,1+R()*.9,.011+R()*.010,-.25)}
   if(R()<.45*h){const a=R()*TAU,q=R()*.3;glint(x+Math.cos(a)*q,y+.1+R()*.8,z+Math.sin(a)*q,0,.8+R(),0,.16+R()*.24,.1+R()*.07)}},()=>{discard(pool);if(!hens.some(k=>k.v===7&&k.mad))gloomTo=0})}
 /* a five-pointed star of red sparks drawn on the ground, point to point, with her in the middle */
-function hexStar(p){addFx(.8,(u,dt)=>{const run=ss(0,.75,u);for(let k=0;k<5;k++){const a=p[k*2%5],b=p[(k*2+2)%5];for(let n=0;n<9;n++){const w=n<4?run-R()*.05:R()*run,g=Math.max(0,w),x=a[0]+(b[0]-a[0])*g,z=a[1]+(b[1]-a[1])*g;spark(x,ht(x,z)+.05,z,(R()-.5)*.4,.15+R()*(n<4?1.300:.45),(R()-.5)*.4,.2+R()*.24,.013+R()*.013,1)}}})}
+function hexStar(p){addFx(.8,(u,dt)=>{const run=ss(0,.75,u);for(let k=0;k<5;k++){const a=p[k*2%5],b=p[(k*2+2)%5];for(let n=0;n<7;n++){const w=n<3?run-R()*.05:R()*run,g=Math.max(0,w),x=a[0]+(b[0]-a[0])*g,z=a[1]+(b[1]-a[1])*g;spark(x,ht(x,z)+.05,z,(R()-.5)*.4,.15+R()*(n<3?1.300:.45),(R()-.5)*.4,.25+R()*.3,.011+R()*.012,1)}}})}
 /* cracks of light open in the ground and the imps haul themselves out */
 const IMPS=5;
 function callImps(e,n=IMPS){e.held=2.100;const a0=Math.atan2(P.x-e.x,P.z-e.z)+Math.PI/n,p=[];for(let q=0;q<n;q++){const a=a0+q/n*TAU;let o=2.200;while(o>.7&&isB(e.x+Math.sin(a)*o,e.z+Math.cos(a)*o))o-=.15;p.push([e.x+Math.sin(a)*o,e.z+Math.cos(a)*o,a])}const live=()=>boss===e&&e.hp>0&&!scn;if(n===5)hexStar(p);
