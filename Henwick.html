@@ -101,10 +101,37 @@ kbd{display:none}
 .dt .side{position:absolute;right:58px;top:10px;height:38px;padding:0 10px 0 6px;display:flex;align-items:center;gap:5px;border:3px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);background:var(--stone) var(--grit);color:var(--ink);font-size:20px;text-shadow:1px 1px 0 #000}.side img{width:28px;height:28px}
 /* the spellbook opens as a page of the same book */
 .dt .sheet.paper{background:linear-gradient(90deg,#b99f6b 0,#d9c69a 14px,#d9c69a calc(100% - 14px),#b99f6b 100%);border:6px solid;border-color:#5a3623 #3a2115 #3a2115 #5a3623;color:#3b2816}.dt .paper h2{color:#5e1c16;text-shadow:none}.dt .paper p,.dt .paper .gr{color:#3b2816}.dt .paper small{color:#54391f}.dt .paper .gr{border-top:1px solid #a78a58}.dt .paper .how{color:#8e2b20}.dt .paper .dim{opacity:.72}.dt .paper .dim img{filter:sepia(1) opacity(.4)}
-</style></head><body class="dt">
+
+/* ========== small: pictures about the size of a coin, no names on the page ========== */
+#tip{position:fixed;z-index:4;padding:1px 7px 2px;background:#1c1813;border:1px solid #8c7f64;color:#ffe08a;font-size:18px;line-height:19px;white-space:nowrap;pointer-events:none;transform:translateX(-50%)}#tip[hidden]{display:none}#tip i{font-style:normal;color:#9cc4e4}#tip i.no{color:#d98a7a}
+.sm #spells.hold{width:min(100vw - 40px,346px);padding:9px 11px 8px;box-shadow:inset 0 0 0 1px #2e1a10}.sm #spells.hold::before{inset:3px 6px 4px}
+.sm .mb{--ic:34px;--pt:8px;--sh:0px;height:48px;padding:0;justify-content:center}.sm .mb b{display:none}.sm .mb .ring{top:50%;transform:translate(-50%,-50%);width:48px;height:44px;stroke-width:3.200}
+.dt.sm .mb kbd{left:1px;top:1px;font-size:15px;line-height:15px}
+.sm .corner{width:48px;height:48px;bottom:128px;justify-content:center}.sm .corner img{width:42px;height:42px}.sm #bBag.new::after{width:14px;height:14px;line-height:14px;font-size:15px;right:1px;top:1px;border-width:1px}
+.sm #bBook{width:76px;height:40px}.sm #bBook span{width:46px;height:30px;padding-top:9px;font-size:17px;line-height:16px;transform:translateY(20px)}.sm #bBook:active span,.sm #bBook:focus-visible span{transform:none}
+/* windows to match */
+.dt.sm .sheet{padding:8px 9px 10px;font-size:17px}.dt.sm .sheet h2{font-size:27px;margin-bottom:5px;line-height:30px}.dt.sm .sheet h3{font-size:20px;margin:6px 0 0}.dt.sm small{font-size:15px}
+.dt.sm .x{width:30px;height:30px;font-size:18px;right:8px;top:7px}.dt.sm .side{height:30px;right:44px;top:7px;font-size:17px;padding:0 7px 0 4px;border-width:2px}.sm .side img{width:22px;height:22px}
+.dt.sm .grid{grid-template-columns:repeat(7,1fr)}.dt.sm .it{height:48px}.dt.sm .it img{width:34px;height:34px;margin:8px auto 0}.dt.sm .it em{font-size:15px;left:2px;top:-1px}.sm .tome{width:26px;height:31px;margin:5px auto;border-left-width:4px}.dt.sm .tome img{width:18px;height:18px;margin:5px 0 0 -1px}
+.dt.sm .gr{grid-template-columns:36px minmax(0,1fr) auto;gap:7px;padding:3px 4px}.dt.sm .gr img{width:34px;height:34px}.dt.sm .gr button{font-size:16px;min-height:34px;min-width:52px;padding:0 6px}.dt.sm .dye button{width:28px;height:28px}.dt.sm .go{font-size:18px;min-height:40px;padding:0 12px}
+@media(max-width:699px){.dt.sm .x,.dt.sm .side{height:38px}.dt.sm .x{width:38px}.dt.sm .side{right:52px}.dt.sm .grid{grid-template-columns:repeat(7,1fr)}.dt.sm .it{height:48px}.dt.sm .gr button{min-height:40px}.dt.sm .dye button{width:36px;height:36px}}
+@media(min-width:700px) and (min-height:560px){.sm #spells.hold{padding:9px 11px 7px}.sm .mb{height:44px;padding:0}.sm .corner{width:48px;height:48px;bottom:128px}.sm #bSk{left:10px}.sm #bBag{right:10px}.sm .corner img{width:42px;height:42px}.sm #bBook{height:34px}.sm #bBook span{width:46px;font-size:17px;height:27px;padding-top:8px;transform:translateY(18px)}.dt.sm .sheet{width:392px}}
+@media(min-width:460px) and (min-height:560px){.sm .corner{bottom:14px}}
+/* the book runs off the bottom of the screen: you see the top of a whole book, not a short one */
+.sm #dock{bottom:0}.sm #spells.hold{border-bottom:0;padding-bottom:calc(9px + env(safe-area-inset-bottom,0px));box-shadow:inset 1px 0 0 #2e1a10,inset -1px 0 0 #2e1a10,inset 0 1px 0 #2e1a10}.sm #spells.hold::before{bottom:0;border-bottom:0}
+@media(max-width:699px){.sm #spells.hold{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}.sm .corner{bottom:140px}}
+/* the book gets out of the way while a window is open */
+.sm:has(#sheet:not([hidden])) :is(#spells,#bBook){visibility:hidden}
+/* down in the right hand corner, with the ribbon still in the middle of the book */
+.sm{--bw:min(100vw - 14px,380px)}.sm #dock{align-items:flex-end;right:0}.sm #spells.hold{width:var(--bw)}.sm #bBook{margin-right:calc(var(--bw) / 2 - 38px)}
+@media(min-width:460px){.sm{--bw:352px}.sm #dock{right:16px}.sm #bBag{right:auto;left:62px}}
+@media(min-width:700px) and (min-height:560px){.sm #bBag{left:auto;right:calc(var(--bw) + 26px)}}
+@media(hover:hover) and (pointer:fine){.sm #bBook:hover span{transform:none}.sm .mb:hover .ic{filter:brightness(1.12)}}
+.dt.sm #bars .bar{height:20px;margin-bottom:3px}.dt.sm #bars .bar b{font-size:15px;line-height:16px}.sm #bars{width:min(44vw,150px)}.dt.sm #bars{width:min(44vw,150px)}
+</style></head><body class="dt sm">
 <canvas id="gl"></canvas><canvas id="ov"></canvas>
 <div id="top"><div id="bars"><div class="bar" id="hp"><i></i><b></b></div><div class="bar" id="mp"><i></i><b></b></div></div><div id="quest"></div></div>
-<div id="toast" role="status"></div>
+<div id="tip" hidden></div><div id="toast" role="status"></div>
 <div id="dock"><button class="corner" id="bSk" aria-label="Skills and settings"></button><button class="corner" id="bBag" aria-label="Bag"></button><button id="bBook" aria-label="Open the spellbook"><span>Spells</span></button><div class="fly" id="fly" hidden></div><div class="row" id="spells"></div></div>
 <div class="sheet" id="sheet" hidden></div>
 <div id="fade"></div>
@@ -128,6 +155,9 @@ let ren,smooth=false;try{const c=$('gl');let g=null;try{g=c.getContext('webgl2',
 ren.outputEncoding=T.sRGBEncoding;ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFSoftShadowMap;
 {const k='shadowmap_pars_fragment',a='shadow = (\n\t\t\t\ttexture2DCompare( shadowMap, uv, shadowCoord.z ) +\n\t\t\t\ttexture2DCompare( shadowMap, uv + vec2( dx, 0.0 )',c=T.ShaderChunk[k],i=c.indexOf(a),j=c.indexOf('* ( 1.0 / 9.0 );',i);if(i>0&&j>0){const e=j+16;T.ShaderChunk[k]=c.slice(0,i)+'float q5=texture2DCompare(shadowMap,uv+texelSize*.5,shadowCoord.z)+texture2DCompare(shadowMap,uv+vec2(-dx,-dy),shadowCoord.z)+texture2DCompare(shadowMap,uv+vec2(2.*dx,-dy),shadowCoord.z)+texture2DCompare(shadowMap,uv+vec2(-dx,2.*dy),shadowCoord.z)+texture2DCompare(shadowMap,uv+2.*texelSize,shadowCoord.z);if(q5<.5)shadow=0.;else if(q5>4.5)shadow=1.;else '+c.slice(i,e)+c.slice(e)}}
 /* past 66 everything is exactly the colour of the sky, so nothing beyond that is drawn */
+const NTEX=(()=>{const N=64,Z=256,d=new Uint8Array(Z*Z*4),h=[];let q=7;for(let i=0;i<N*N;i++){q=q*16807%2147483647;h.push(q/2147483647)}
+ for(let y=0;y<Z;y++)for(let x=0;x<Z;x++){const X=x*N/Z,Y=y*N/Z,i=X|0,j=Y|0,u=X-i,v=Y-j,a=u*u*(3-2*u),b=v*v*(3-2*v),H=(p,o)=>h[(o%N)*N+p%N],k=(H(i,j)*(1-a)+H(i+1,j)*a)*(1-b)+(H(i,j+1)*(1-a)+H(i+1,j+1)*a)*b,c=(y*Z+x)*4;d[c]=d[c+1]=d[c+2]=k*255;d[c+3]=255}
+ const t=new T.DataTexture(d,Z,Z,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;Object.defineProperty(t,'isTexture',{value:false});return t})();
 for(const kind of['lambert','basic']){const L=T.ShaderLib[kind],lam=kind==='lambert',v=(a,b)=>{if(!L.vertexShader.includes(a))throw Error(a);L.vertexShader=L.vertexShader.replace(a,b)},f=(a,b)=>{if(!L.fragmentShader.includes(a))throw Error(a);L.fragmentShader=L.fragmentShader.replace(a,b)};
 v('void main() {','varying vec3 vO;\nvoid main() {');
 v('#include <fog_vertex>',`#include <fog_vertex>
@@ -138,90 +168,34 @@ sO*=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(inst
 vO=position*sO;`);
 f('void main() {',(lam?'#ifdef USE_MAP\n#define GRND\n#endif\n':'')+`varying vec3 vO;
 #ifdef USE_FOG
-#define FN fogNear
-#else
-#define FN 0.
-#endif
-float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+#define BRUSH
 #ifdef GRND
-uniform sampler2D tG,tD;
-#endif
-#if __VERSION__ >= 300
-#define TG(t_,u_,k_) textureGrad(t_,u_,gx*k_,gy*k_)
+uniform sampler2D tG;
 #else
-#define TG(t_,u_,k_) texture2D(t_,u_)
+uniform sampler2D tN;
 #endif
-#define GP (FN>31.42?11.:FN>31.32?15.:18.)
-#define OP (FN>31.42?16.:FN>31.32?21.:26.)
-/* one small square of slightly lighter or darker tone, gone before it is too small to see */
-float gr(vec2 p,float D,float a,float w){vec2 c=floor(p*D);return 1.+((hs(c+17.)-.5)*a+(hs(floor(c*.34)+5.)-.5)*a*.6)*(1.-smoothstep(.45,1.1,w*D));}
-#define AT(q_,o_) max(q_+(o_).x*dFdx(q_)+(o_).y*dFdy(q_),0.)
-void main() {
-float pn=0.,h1=.5,h2=.5,pk=0.;vec2 tq=vec2(0.);float tw=0.;vec2 pS=vec2(0.),pJ=vec2(0.);
-#ifdef USE_FOG
-pn=step(24.5,FN)*step(FN,29.);
 #endif
-{vec3 e1=dFdx(vO),e2=dFdy(vO),nO=abs(cross(e1,e2));
-#ifdef GRND
-float D=FN>25.5?11.:15.;vec2 t=vO.xz*D,a=e1.xz*D,b=e2.xz*D;float J=6.;
-#else
-float D=FN>25.5?17.:25.;vec2 t,a,b;float J=1.2;
-if(nO.y>=nO.x&&nO.y>=nO.z){t=vO.xz;a=e1.xz;b=e2.xz;}else if(nO.x>nO.z){t=vO.zy;a=e1.zy;b=e2.zy;}else{t=vO.xy;a=e1.xy;b=e2.xy;}tq=t;tw=max(length(a),length(b));t*=D;a*=D;b*=D;
-#endif
-vec2 c=floor(t),d=c+.5-t;h1=hs(c+7.);h2=hs(c.yx+91.);float dt=a.x*b.y-a.y*b.x;dt=abs(dt)<1e-5?1e-5:dt;
-pk=pn*(1.-smoothstep(.75,1.5,max(length(a),length(b))));
-pS=clamp(vec2(d.x*b.y-d.y*b.x,a.x*d.y-a.y*d.x)/dt,-14.,14.)*pk;
-d+=(vec2(h1,h2)-.5)*J;pJ=clamp(vec2(d.x*b.y-d.y*b.x,a.x*d.y-a.y*d.x)/dt,-30.,30.)*pk;
-#ifdef GRND
-h2=hs(floor(c*vec2(.5,.34)+vec2(h1*.5,0.))+3.);
-#else
-h2=hs(floor(c*.5)+3.);
-#endif
-}`);
-if(lam)f('#include <map_fragment>',`#ifdef USE_MAP
-if(FN>29.){}else if(pn<.5){vec4 tm=mapTexelToLinear(texture2D(map,vUv));diffuseColor*=tm;}else diffuseColor.rgb*=.78;
+void main() {`);
+if(lam)f('#include <map_fragment>',`#ifndef BRUSH
+#include <map_fragment>
 #endif`);
-f('#include <color_fragment>',`#ifdef USE_COLOR
-diffuseColor.rgb*=AT(vColor,pJ);
-#endif
-#ifdef USE_INSTANCING_COLOR
-#ifndef USE_COLOR
-diffuseColor.rgb*=vColor;
-#endif
-#endif
-
-if(FN>29.){
+f('#include <color_fragment>',`#include <color_fragment>
+#ifdef BRUSH
 #ifdef GRND
-vec2 g=vO.xz,gp=FN>31.25?(floor(g*GP)+.5)/GP:g,gx=dFdx(g),gy=dFdy(g);float n1=vn(g*.95),n2=vn(g*.31+9.);
-if(FN<30.5){diffuseColor.rgb*=.74*(.86+.2*n1+.12*n2);diffuseColor.r*=.94+.12*n2;}
-else if(FN<32.5){float k=FN<31.5?.2:.36;vec3 A=mix(TG(tG,gp*k,k).rgb,TG(tG,gp.yx*vec2(k,-k)*.43+.37,k*.43).rgb,.38),B=mix(TG(tD,gp*k,k).rgb,TG(tD,gp.yx*vec2(k,-k)*.43+.37,k*.43).rgb,.35);A=max(A+(A-.72)*.45,0.);B=max(B+(B-.72)*.45,0.);
-float w=smoothstep(-.35,.35,(vColor.g-vColor.r+.005)*14.+(A.g-B.g)*.9);
-diffuseColor.rgb*=mix(B,A,w)*1.24*(.86+.2*n2+.08*n1);if(FN>31.25)diffuseColor.rgb*=gr(g,GP,.23,tw);else if(FN>31.1)diffuseColor.rgb*=gr(g,46.,.2,tw);}
-else diffuseColor.rgb*=.8;
+{vec2 g=vO.xz*.2,h=vec2(g.y,-g.x)*.43+.37;vec4 p=mix(texture2D(tG,g),texture2D(tG,h),.37);vec2 w=(p.yw-.5)*.6;vec3 A=p.x*vec3(1.+w.x,1.,1.-1.4*w.x),B=p.z*vec3(1.+w.y,1.,1.-1.4*w.y);/* one picture holds both: how light the grass is and how warm, then the same for the dirt */A=max(A+(A-.72)*.45,0.);B=max(B+(B-.72)*.45,0.);
+float m=vColor.g-vColor.r;diffuseColor.rgb*=mix(B,A,smoothstep(-.35,.35,(m+.005)*14.+(A.g-B.g)*.9))*1.24;
+diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.82)*mix(vec3(1.03,.99,.8),vec3(1.),smoothstep(-.03,.02,m));}
 #else
-if(FN>32.5||FN<30.5){}else if(FN>31.5){float f=1.-smoothstep(.012,.05,tw),q=vn(tq*vec2(9.,7.)),e=vn(tq*vec2(46.,17.)),y=vn(tq*vec2(90.,80.));diffuseColor.rgb*=.84+.2*q+(.24*e+.16*y-.2)*f;}
-else if(FN>30.5){float q=vn(tq*vec2(4.,2.6)+vn(tq*3.)*1.5),e=vn(tq*vec2(15.,5.)+q*2.),f=1.-smoothstep(.04,.14,tw);float z=.5+(q-.5)*.9+(e-.5)*.75*f;z=mix(smoothstep(.2,.45,z)*.5,1.,smoothstep(.52,.72,z));diffuseColor.rgb*=mix(vec3(.8,.8,.88),vec3(1.16,1.13,1.02),z);if(FN>31.25)diffuseColor.rgb*=gr(tq,OP,.18,tw);else if(FN>31.1)diffuseColor.rgb*=gr(tq,58.,.2,tw);}
+{vec3 e1=dFdx(vO),e2=dFdy(vO),n=abs(cross(e1,e2));vec2 t,a,b;if(n.y>=n.x&&n.y>=n.z){t=vO.xz;a=e1.xz;b=e2.xz;}else if(n.x>n.z){t=vO.zy;a=e1.zy;b=e2.zy;}else{t=vO.xy;a=e1.xy;b=e2.xy;}
+/* patches of tone, with finer strokes laid over them close up. The noise is a ready-made picture, 64 cells to a side */
+float q=texture2D(tN,(t*vec2(4.,2.6)+.75)*.015625).r,e=texture2D(tN,(t*vec2(15.,5.)+q*2.)*.015625).r,f=1.-smoothstep(.04,.14,max(length(a),length(b)));
+float z=.5+(q-.5)*.9+(e-.5)*.75*f;z=mix(smoothstep(.2,.45,z)*.5,1.,smoothstep(.52,.72,z));diffuseColor.rgb*=mix(vec3(.8,.8,.88),vec3(1.16,1.13,1.02),z);
+diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.3,.59,.11))),diffuseColor.rgb,.78);}
 #endif
-}
-if(FN>29.){float l=dot(diffuseColor.rgb,vec3(.3,.59,.11));
-#ifdef GRND
-diffuseColor.rgb=mix(vec3(l),diffuseColor.rgb,.82)*mix(vec3(1.03,.99,.8),vec3(1.),smoothstep(-.03,.02,vColor.g-vColor.r));
-#else
-diffuseColor.rgb=mix(vec3(l),diffuseColor.rgb,.78);
-#endif
-}
-#ifdef GRND
-diffuseColor.rgb*=mix(1.,(h1<.07?.82:h1>.95?1.12:1.)*(.94+.12*floor(h2*3.)/2.),pk);
-#else
-diffuseColor.rgb*=mix(1.,(h1<.12?.78:h1>.9?1.16:1.)*(.92+.16*floor(h2*3.)/2.),pk);
 #endif`);
-if(lam){f('( gl_FrontFacing ) ? vIndirectFront : vIndirectBack','( gl_FrontFacing ) ? AT(vIndirectFront,pS) : AT(vIndirectBack,pS)');f('+= vIndirectFront;','+= AT(vIndirectFront,pS);');
-f('( gl_FrontFacing ) ? vLightFront : vLightBack','( gl_FrontFacing ) ? AT(vLightFront,pS) : AT(vLightBack,pS)');f('= vLightFront;','= AT(vLightFront,pS);');
-}f('#include <fog_fragment>',`if(pn>.5){float l=max(dot(gl_FragColor.rgb,vec3(.3,.59,.11)),.01);gl_FragColor.rgb*=max(floor(l*17.+.5),.6)/17./l;}
-#include <fog_fragment>`)}
+/* isTexture is hidden so that every material shares this one picture instead of copying it */
+L.uniforms.tN={value:NTEX}}
 T.ShaderChunk.fog_fragment=T.ShaderChunk.fog_fragment.replace(/fogNear/g,'min(fogNear,25.)');
-T.ShaderChunk.dithering_fragment+='\n#ifdef USE_FOG\nif(fogNear<23.5){float lv=fogNear<20.?13.:22.;float dz=(mod(gl_FragCoord.x,2.)*2.+mod(gl_FragCoord.x+gl_FragCoord.y,2.)-1.5)*(fogNear<20.?.15:.2);gl_FragColor.rgb=floor(gl_FragColor.rgb*lv+.5+dz)/lv;}\n#endif\n';
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(48,1,.1,68);
 const SKY=new T.Color('#c3cbbd').convertSRGBToLinear();scene.background=SKY;scene.fog=new T.Fog(SKY,24,66);
 const hemi=new T.HemisphereLight(0xdfe8ee,0x5d5236,.78),mag=new T.PointLight(0xffffff,0,11,1.6),red1=new T.PointLight(0xff1408,0,5.500,1.500),red2=new T.PointLight(0xff1408,0,5,1.500),SKY0=SKY.clone();scene.background=SKY;scene.add(hemi,mag,red1,red2);
@@ -639,7 +613,7 @@ const P={x:1.5,z:7,ry:Math.PI,hp:maxHp(),mp:maxMp(),path:[],tgt:null,cd:0,act:0,
 const later=[],wait=(t,f)=>later.push({t,f});let shots=[],loot=[],hens=[],texts=[],boss=null,playing=false,time=0,yaw=.35,pitch=.72,zoom=10.5,mark=null,shake=0;
 const ic={bag:'<path d="M10 13c0-11 12-11 12 0" stroke="#5a3a22" stroke-width="3.500"/><path d="M4 12h24l2 14c0 2-1 3-3 3H5c-2 0-3-1-3-3z" fill="#7a4c2a"/><path d="M4 12h24l-2 8c-6 3-14 3-20 0z" fill="#a8733f"/><path d="M13 17h6v7h-6z" fill="#e0b848"/>',scroll:'<path d="M7 6h18v20H7z" fill="#dcc890"/><path d="M4 3h24v5H4zM4 24h24v5H4z" fill="#b08d52"/><path d="M11 12h10M11 16h10M11 20h5" stroke="#6b4a2a" stroke-width="2"/><circle cx="21" cy="21" r="4" fill="#a83226"/>',cinder:'<path d="M16 3c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 4-6 4-10 3 1 5 3 5 5 2-3 1-8 0-12z" fill="#ff8a3c"/><path d="M16 17c2 3 4 4 4 7a4 4 0 0 1-8 0c0-3 3-4 4-7z" fill="#ffe08a"/>',frost:'<g stroke="#9fe6ff" stroke-width="3" stroke-linecap="round"><path d="M16 4v24M6 10l20 12M26 10L6 22"/></g><circle cx="16" cy="16" r="4" fill="#fff"/>',storm:'<path d="M19 2L7 18h7l-3 12 14-18h-8z" fill="#d7a6ff"/>',mend:'<path d="M16 28C2 18 5 6 12 7c2 0 4 2 4 4 0-2 2-4 4-4 7-1 10 11-4 21z" fill="#7fe0c3"/>',meal:'<path d="M20 5c7 1 9 9 4 14-3 3-7 3-10 2l-5 5-3-3 5-5C10 12 13 4 20 5z" fill="#c9733d"/><circle cx="6" cy="26" r="3.4" fill="#fff3e2"/>',raw:'<path d="M20 5c7 1 9 9 4 14-3 3-7 3-10 2l-5 5-3-3 5-5C10 12 13 4 20 5z" fill="#f7a7a0"/><circle cx="6" cy="26" r="3.4" fill="#fff3e2"/>',feather:'<path d="M27 4C13 5 7 14 8 23l-3 5 5-4C20 24 27 16 27 4z" fill="#fff3e2"/><path d="M6 27L22 10" stroke="#c99a7a" stroke-width="2"/>',log:'<rect x="4" y="11" width="22" height="11" rx="5" fill="#8a5a52"/><circle cx="24" cy="16.500" r="5.500" fill="#e3b98a"/><circle cx="24" cy="16.500" r="2.500" fill="#b98560"/>'};
 Object.assign(ic,{hex:'<path d="M16 3c1 6 8 8 8 16a8 8 0 0 1-16 0c0-4 3-5 3-9 2 1 4 2 4 4 1-3 2-6 1-11z" fill="#7a35ad"/><path d="M16 16c1 3 4 4 4 7a4 4 0 0 1-8 0c0-3 3-4 4-7z" fill="#e6b8ff"/><path d="M5 13l-2-6 5 3M27 13l2-6-5 3" fill="#c0452f"/>',gorse:'<path d="M16 29V11M16 24l-8-7M16 21l8-7M16 16l-6-7M16 14l6-6" stroke="#5a6a34" stroke-width="2.500" stroke-linecap="round"/><g fill="#d6ac38"><circle cx="8" cy="16" r="3"/><circle cx="24" cy="13" r="3"/><circle cx="10" cy="8" r="3"/><circle cx="22" cy="7" r="3"/><circle cx="16" cy="9" r="3"/></g>',banish:'<path d="M28 6C18 4 9 8 4 15M29 13c-8-2-15 0-20 6M28 20c-5-1-10 0-13 4" stroke="#dfe8e4" stroke-width="2.500" stroke-linecap="round"/><path d="M4 9v7h7" stroke="#9fb5ad" stroke-width="2.500" stroke-linecap="round"/>',oak:'<path d="M14 29c1-5 1-8 0-12h4c-1 4-1 7 0 12z" fill="#7c6143"/><path d="M16 3c5 0 7 3 7 5 4 1 5 6 2 9-2 3-6 3-9 2-3 1-7 1-9-2-3-3-2-8 2-9 0-2 2-5 7-5z" fill="#7d8c44"/>',thunder:'<path d="M8 12a5 5 0 0 1 2-9 7 7 0 0 1 12 1 5 5 0 0 1 2 9z" fill="#7f8c9c"/><path d="M18 11l-7 10h5l-3 9 10-13h-6l4-6z" fill="#cfe4ff"/>',herb:'<path d="M16 29V10" stroke="#7f9455" stroke-width="2.500"/><path d="M16 22C8 22 6 17 6 13c6 0 10 3 10 9zM16 17c8 0 10-5 10-9-6 0-10 3-10 9z" fill="#7f9455"/><circle cx="16" cy="7" r="4" fill="#b98fb8"/>',tonic:'<path d="M13 3h6v7l6 12c1 4-1 7-5 7h-8c-4 0-6-3-5-7l6-12z" fill="#8fa9a0"/><path d="M9 20h14l2 4c0 3-2 5-5 5h-8c-3 0-5-2-5-5z" fill="#3f6b94"/>',yew:'<rect x="4" y="11" width="22" height="11" rx="5" fill="#7a4530"/><circle cx="24" cy="16.500" r="5.500" fill="#d08a5a"/><circle cx="24" cy="16.500" r="2.500" fill="#8d4f33"/>',tusk:'<path d="M7 26C22 27 28 16 25 4c-3 9-8 13-19 15z" fill="#e2d8c0"/>',hide:'<path d="M9 4l3 3h8l3-3 4 5-3 5 2 9-5 5-5-3-5 3-5-5 2-9-3-5z" fill="#7a5c42"/>',pelt:'<path d="M9 4l3 3h8l3-3 4 5-3 5 2 9-5 5-5-3-5 3-5-5 2-9-3-5z" fill="#a19c91"/>',joint:'<ellipse cx="14" cy="17" rx="10" ry="8" fill="#b5594a"/><circle cx="13" cy="17" r="4" fill="#e8c9b0"/><path d="M22 14l7-4" stroke="#e2d8c0" stroke-width="4" stroke-linecap="round"/>',roast:'<ellipse cx="14" cy="17" rx="10" ry="8" fill="#8a4f2a"/><circle cx="13" cy="17" r="4" fill="#c99a6a"/><path d="M22 14l7-4" stroke="#e2d8c0" stroke-width="4" stroke-linecap="round"/>',spur:'<path d="M8 28C6 16 12 8 26 4 20 12 18 20 16 28z" fill="#c79a4a"/>',antler:'<path d="M16 29V18C8 16 6 10 7 4M16 18c8-2 10-8 9-14M8 12L3 9M24 12l5-3" stroke="#d6c8a4" stroke-width="3" stroke-linecap="round"/>',staff:'<path d="M7 29L24 4" stroke="#a08460" stroke-width="3.500" stroke-linecap="round"/>',robe:'<path d="M12 4h8l7 8-4 3-1-2 3 16H7l3-16-1 2-4-3z" fill="#8a7a94"/>',head:'<path d="M16 3L9 20h14zM3 22c4-3 22-3 26 0-4 4-22 4-26 0z" fill="#7c6e54"/>',charm:'<path d="M7 4c0 9 4 13 9 14 5-1 9-5 9-14" stroke="#8a7050" stroke-width="2"/><path d="M13 18h6l-3 11z" fill="#e2d8c0"/>',briar:'<path d="M5 28C8 14 24 20 27 4M11 19l-5-3M18 16l1 6M23 12l-5-3" stroke="#8fae5a" stroke-width="3" stroke-linecap="round"/>',ward:'<path d="M16 3l11 4c0 11-3 17-11 22C8 24 5 18 5 7z" fill="#9a978a"/><path d="M16 7v18" stroke="#6f6e64" stroke-width="2"/>',gale:'<path d="M3 12h17c6 0 5-8 0-7M3 18h23c5 0 4 8-1 7M3 24h12" stroke="#d6e2dc" stroke-width="3" stroke-linecap="round"/>',star:'<path d="M20 12l2 6 6 1-5 4 2 6-5-4-6 4 2-6-5-4 7-1z" fill="#ffd98a"/><path d="M3 3l11 10M9 2l7 7M2 10l7 6" stroke="#ffd98a" stroke-width="2"/>'});
-const PIX={},svg=k=>LOOK&&PIX[k]?`<img class="px" alt="" src="${PIX[k]}">`:`<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">${ic[k]}</svg>`;
+const PIX={},PIXS={},PIXL={};let SMALL=true;const svg=k=>LOOK&&SMALL&&PIXS[k]?`<img class="px" alt="" src="${PIXS[k]}">`:LOOK&&PIX[k]?`<img class="px" alt="" src="${PIX[k]}">`:`<svg viewBox="0 0 32 32" fill="none" aria-hidden="true">${ic[k]}</svg>`;
 const SP=[{n:'Cinder',i:'cinder',lv:1,mp:0,cd:1.35,d:[2,5],c:'#ff8a3c'},{n:'Frostnip',i:'frost',lv:3,mp:5,cd:1.6,d:[4,7],c:'#9fe6ff'},{n:'Forkbolt',i:'storm',lv:4,mp:8,cd:2,d:[4,8],c:'#d7a6ff'},{n:'Mend',i:'mend',lv:2,mp:12,cd:4,c:'#b9d98a',self:1,t:'Heals you'},{n:'Briar',i:'briar',lv:1,from:6,mp:10,cd:1.9,d:[7,11],c:'#8fae5a',t:'Roots nearby foes to the spot'},{n:'Stoneskin',i:'ward',lv:1,from:5,mp:16,cd:24,c:'#b5b2a2',self:1,t:'Halves damage for 18 seconds'},{n:'Breeze',i:'gale',lv:99,off:1,mp:9,cd:2.1,d:[7,11],c:'#d6e2dc',t:'Spinning wind that nudges a group back'},null,{n:'Thunderclap',i:'thunder',lv:1,from:7,mp:18,cd:45,d:[17,25],c:'#a9cdfa',t:'Lightning from the sky. Stuns whatever it hits'},{n:'Gale',i:'banish',lv:1,from:2,mp:11,cd:2.600,d:[2,5],c:'#dfe8e4',t:'Throws back whatever is in front of you. Hurts a little when it lands'},{n:'Oakshape',i:'oak',lv:1,from:8,mp:8,cd:30,c:'#9db86a',self:1,t:'Become a tree. Its bark takes the blows and mana returns quicker, until it withers'},{n:'Witchfire',i:'hex',lv:1,from:9,mp:18,cd:2.500,d:[18,26],c:'#b04fe0',t:'Dark fire bursts from under the ground and catches everything near it'}];/* 7 was Starfall. The gap keeps the numbers in old saves right */['A reliable bolt of fire. Costs no mana','Chills and slows','Leaps to two more foes'].forEach((t,i)=>SP[i].t=t);const WARD=18,known=i=>SP[i].off?false:SP[i].from?S.learn.includes(i):lvl('Sorcery').l>=SP[i].lv,where=i=>SP[i].from?'From '+MOB[SP[i].from].n.replace('Brigadier ','').replace('The ','the '):'Level '+SP[i].lv,learn=i=>{if(i==null||S.learn.includes(i))return;S.learn.push(i);wait(2.300,()=>{toast(`New spell: ${SP[i].n}`);const pr=PAIRS.find(p=>p[1]===i);if(pr&&known(pr[0]))wait(2.600,()=>toast(`Hold ${SP[pr[0]].n} to cast ${SP[i].n}`));drawBar();hud();sfx.level()})};const cds=SP.map(()=>0);let ward=0;
 
 
@@ -801,7 +775,7 @@ addEventListener('keyup',e=>{held.delete(e.code);if(/^Digit[1-6]$/.test(e.code))
 function steer(dt){if(P.root>0)return false;let x=0,z=0;for(const k of held)if(MOVE[k]){x+=MOVE[k][0];z+=MOVE[k][1]}if(!x&&!z)return false;const l=Math.hypot(x,z),c=Math.cos(yaw),n=Math.sin(yaw),dx=(x*c+z*n)/l*P.speed*dt,dz=(z*c-x*n)/l*P.speed*dt,bad=(X,Z)=>isB(X-.2,Z-.2)||isB(X+.2,Z+.2)||isB(X-.2,Z+.2)||isB(X+.2,Z-.2),stuck=bad(P.x,P.z);P.tgt=null;P.path=[];mark=null;P.ry=turn(P.ry,Math.atan2(dx,dz),dt*12);
  if(!bad(P.x+dx,P.z+dz)||(stuck&&!isB(P.x+dx,P.z+dz))){P.x+=dx;P.z+=dz}else if(!bad(P.x+dx,P.z))P.x+=dx;else if(!bad(P.x,P.z+dz))P.z+=dz;return true}
 let LV=0,LT=0;const SOFT=.42,glowOf=i=>i===1||i===2?SOFT:0;let PXM=2,PXF=1,FXL=1,OLD=false;let FB="'Jersey 15',monospace",FT="'Jacquard 24',serif";const ov=$('ov'),X2=ov.getContext('2d');let pr=1,op=1;
-const size=()=>{vw=innerWidth;vh=innerHeight;op=Math.min(devicePixelRatio||1,2);pr=Math.min(op,Math.sqrt(2560*1440/Math.max(1,vw*vh)));pr=Math.max(.4,Math.min(.62,520/vh));op=1;/* about as many dots as an old monitor */const dq=devicePixelRatio||1,gl0=ren.domElement;let cw=vw,ch=vh;if(size.surf){const k=Math.min(dq,2,Math.sqrt(1.7e6/(vw*vh)))*(size.q||1);ren.setPixelRatio(1);ren.setSize(Math.round(vw*k),Math.round(vh*k),false);gl0.style.width=vw+'px';gl0.style.height=vh+'px'}else if(PXM){const b=Math.max(1,Math.round(vh*dq/[0,520,700,370][PXM])),W=Math.ceil(vw*dq/b),H=Math.ceil(vh*dq/b);cw=W*b/dq;ch=H*b/dq;ren.setPixelRatio(1);ren.setSize(W,H,false);gl0.style.width=cw+'px';gl0.style.height=ch+'px'}else{ren.setPixelRatio(pr*(size.q||1));ren.setSize(vw,vh,false);gl0.style.width=gl0.style.height=''}ov.width=vw*op;ov.height=vh*op;if(size.fit)size.fit();cam.aspect=cw/ch;cam.fov=vw<vh?54:42;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
+const size=()=>{vw=innerWidth;vh=innerHeight;op=Math.min(devicePixelRatio||1,2);pr=Math.min(op,Math.sqrt(2560*1440/Math.max(1,vw*vh)));pr=Math.max(.4,Math.min(.62,520/vh));op=1;/* about as many dots as an old monitor */const dq=devicePixelRatio||1,gl0=ren.domElement;let cw=vw,ch=vh;if(size.surf){const k=Math.min(dq,2,Math.sqrt((PC?3.7e6:1.7e6)/(vw*vh)))*(size.q||1);ren.setPixelRatio(1);ren.setSize(Math.round(vw*k),Math.round(vh*k),false);gl0.style.width=vw+'px';gl0.style.height=vh+'px'}else if(PXM){const b=Math.max(1,Math.round(vh*dq/[0,520,700,370][PXM])),W=Math.ceil(vw*dq/b),H=Math.ceil(vh*dq/b);cw=W*b/dq;ch=H*b/dq;ren.setPixelRatio(1);ren.setSize(W,H,false);gl0.style.width=cw+'px';gl0.style.height=ch+'px'}else{ren.setPixelRatio(pr*(size.q||1));ren.setSize(vw,vh,false);gl0.style.width=gl0.style.height=''}ov.width=vw*op;ov.height=vh*op;if(size.fit)size.fit();cam.aspect=cw/ch;cam.fov=vw<vh?54:42;cam.updateProjectionMatrix()};addEventListener('resize',size);size();
 
 /* ---------- game loop ---------- */
 const turn=(a,b,k)=>{let d=(b-a+Math.PI*3)%TAU-Math.PI;return a+d*Math.min(1,k)};
@@ -880,7 +854,7 @@ function dayGo(dt){const [a,b]=ARC[S.q]||ARC[15],lo=Math.min(b,a+(b-a)*(PARTS[S.
 function dayStep(dt,now){
  const H=DAY.hour,n=DAYS.length;let i=n-1;while(i>0&&DAYS[i].t>H)i--;if(DAYS[0].t>H)i=n-1;const a=DAYS[i],b=DAYS[(i+1)%n],span=(b.t-a.t+24)%24,u=((H-a.t+24)%24)/span;
  DAY.s=a.s+(b.s-a.s)*u;DAY.h=a.h+(b.h-a.h)*u;DAY.f=a.f+(b.f-a.f)*u;sun.color.copy(a.c).lerp(b.c,u);hemi.color.copy(a.u).lerp(b.u,u);hemi.groundColor.copy(a.g).lerp(b.g,u);SKY0.copy(a.k).lerp(b.k,u);if(glass)glass.material.color.copy(C('#2c2a24')).lerp(C('#ffb257'),clamp((DAY.f-1.300)/1.200,0,1));
- if((DAY.at-=dt)<=0||now){DAY.at=DAY.fast?.2:1;const d=a.d.clone().lerp(b.d,u).normalize();if(now||d.distanceTo(DAY.d)>.004){DAY.d.copy(d);sunAt(d)}}}
+ if((DAY.at-=dt)<=0||now){DAY.at=DAY.fast?.2:1;const d=a.d.clone().lerp(b.d,u).normalize();if(now||d.distanceTo(DAY.d)>(DAY.fast?.004:.012)){DAY.d.copy(d);sunAt(d)}}}
 let glass=null;
 let gloom=0,gloomTo=0,flash=0;
 /* ---------- casting poses: [time, staff arm swing, staff arm out, left arm swing, left arm out, staff tilt, staff roll, body twist, lean] ---------- */
@@ -1210,9 +1184,9 @@ function draw(dt){beatD=pulse(pD,dt);if(playing&&$('sheet').hidden){if(held.has(
  if(mark&&(mark.t-=dt)>0){const q=proj(mark.x,ht(mark.x,mark.z),mark.z);X2.beginPath();X2.ellipse(q.x,q.y,8+mark.t*18,5+mark.t*11,0,0,TAU);X2.lineWidth=3;X2.strokeStyle='#fff6e4';X2.stroke()}
  if(t&&(t.k==='tree'||t.k==='fire')&&P.act>0){const q=proj(P.x,y+2.3,P.z);X2.fillStyle='#1f1e16';X2.fillRect(q.x-24,q.y,48,9);X2.fillStyle='#7fe0c3';X2.fillRect(q.x-22,q.y+2,44*clamp(P.act/(t.k==='tree'?1:1.3),0,1),5)}
  for(const q of[...texts]){q.l-=dt;q.y+=dt*1.1;if(q.l<=0){rm(texts,q);continue}const a=proj(q.x,q.y,q.z);X2.globalAlpha=Math.min(1,q.l*3);txt(q.t,a.x,a.y,q.c,q.big?27:20);X2.globalAlpha=1}}
-let last=performance.now(),ht2=0;let mean=16,qual=1,calmFor=0,wait3=2,ups=0;
+let last=performance.now(),ht2=0;let mean=16,qual=1,calmFor=0,wait3=8,ups=0;
 /* if frames take too long the picture is drawn with slightly fewer dots; when there has been time to spare for a while, it goes back up */
-const steer2=raw=>{if(raw>200)return;mean+=(raw-mean)*.04;wait3-=raw/1000;if(wait3>0)return;const set=q=>{qual=size.q=q;size();fitT();mean=16;wait3=2;calmFor=0};if(mean>22&&smooth&&qual<.8){smooth=false;fitT();mean=16;wait3=2;calmFor=0}else if(mean>22&&qual>.65)set(Math.max(.65,qual-.15));else if(mean<17.600&&qual<1&&ups<3){calmFor+=raw/1000;if(calmFor>12){ups++;set(Math.min(1,qual+.15))}}else calmFor=0};
+const steer2=raw=>{if(raw>100)return;mean+=(raw-mean)*.04;wait3-=raw/1000;if(wait3>0)return;const set=q=>{qual=size.q=q;size();fitT();mean=16;wait3=2;calmFor=0};if(mean>24&&smooth){smooth=false;fitT();mean=16;wait3=2;calmFor=0}else if(mean>24&&!PC&&qual>.7)set(Math.max(.7,qual-.15));else if(mean<17.600&&qual<1&&ups<3){calmFor+=raw/1000;if(calmFor>12){ups++;set(Math.min(1,qual+.15))}}else calmFor=0};
 const loop=now=>{requestAnimationFrame(loop);const raw=Math.max(0,now-last),dt=Math.min(.05,raw/1000);last=now;if(document.hidden)return;steer2(raw);const talking=!$('sheet').hidden;if(playing&&!talking){const n=Math.max(1,Math.ceil(dt*60-.2));for(let i=0;i<n&&$('sheet').hidden;i++)step(dt/n)}else time+=dt;if(playing&&(ht2-=dt)<0){ht2=.2;hud()}draw(dt);if(!warmed)warm()};
 /* ---------- keeping it quick ---------- */
 /* corners that are exactly alike are shared, so the graphics card works each one out once */
@@ -1241,7 +1215,7 @@ const still=[],fix=m=>{m.updateMatrix();m.updateMatrixWorld(true);m.matrixAutoUp
 const GL=ren.getContext(),two=ren.capabilities.isWebGL2,root={visible:true,layers:new T.Layers(),children:still},SX=new T.Vector3(),SY=new T.Vector3(),SZ=new T.Vector3(-14,23,11),SD=SZ.clone();let keptMap=null,liveMap=null,mark0=NaN,ancX=1e9,ancZ=1e9,stale=true;SZ.normalize();SX.crossVectors(new T.Vector3(0,1,0),SZ).normalize();SY.crossVectors(SZ,SX);
 if(two){still.forEach(m=>m.castShadow=false);const clear0=ren.clear;ren.clear=function(...a){if(keptMap&&liveMap&&ren.getRenderTarget()===liveMap){const f=ren.properties.get(keptMap).__webglFramebuffer,q=ren.properties.get(liveMap).__webglFramebuffer,w=liveMap.width;GL.bindFramebuffer(GL.READ_FRAMEBUFFER,f);GL.blitFramebuffer(0,0,w,w,0,0,w,w,GL.COLOR_BUFFER_BIT|GL.DEPTH_BUFFER_BIT,GL.NEAREST);GL.bindFramebuffer(GL.READ_FRAMEBUFFER,q)}else clear0.apply(ren,a)}}
 /* the picture is drawn on a smoothed sheet and copied to the page in one go. A device that can't keep up skips the sheet, and nothing has to be prepared again */
-let sheetT=null,mid=false;const fitT=()=>{if(!smooth){if(sheetT)sheetT.dispose();sheetT=null;return}const c=ren.domElement;if(!sheetT){sheetT=new T.WebGLMultisampleRenderTarget(c.width,c.height,{format:T.RGBAFormat,encoding:T.sRGBEncoding,stencilBuffer:true});sheetT.samples=Math.min(4,GL.getParameter(GL.MAX_SAMPLES))}else sheetT.setSize(c.width,c.height)};
+let sheetT=null,mid=false;const fitT=()=>{if(!smooth){if(sheetT)sheetT.dispose();sheetT=null;return}const c=ren.domElement;if(!sheetT){sheetT=new T.WebGLMultisampleRenderTarget(c.width,c.height,{format:T.RGBAFormat,encoding:T.sRGBEncoding,stencilBuffer:true});sheetT.samples=Math.min((devicePixelRatio||1)>=1.5?2:4,GL.getParameter(GL.MAX_SAMPLES))}else sheetT.setSize(c.width,c.height)};
 size.fit=()=>fitT();
 function show(){if(!smooth){ren.render(scene,cam);return}if(!sheetT)fitT();const c=ren.domElement;ren.setRenderTarget(sheetT);mid=true;ren.render(scene,cam);mid=false;sheetT.isWebGLMultisampleRenderTarget=true;ren.setRenderTarget(null);const f=ren.properties.get(sheetT).__webglMultisampledFramebuffer;GL.bindFramebuffer(GL.READ_FRAMEBUFFER,f);GL.blitFramebuffer(0,0,c.width,c.height,0,0,c.width,c.height,GL.COLOR_BUFFER_BIT,GL.NEAREST);GL.invalidateFramebuffer(GL.READ_FRAMEBUFFER,[GL.COLOR_ATTACHMENT0,GL.DEPTH_STENCIL_ATTACHMENT]);GL.bindFramebuffer(GL.READ_FRAMEBUFFER,null)}
 function sunAt(d){SZ.copy(d);SD.copy(d).multiplyScalar(45);SX.crossVectors(new T.Vector3(0,1,0),SZ).normalize();SY.crossVectors(SZ,SX);ancX=1e9}
@@ -1263,10 +1237,10 @@ const jobs=[()=>flat(lit('#ffffff',.5)),()=>flat(sel.material),()=>flat(new T.Me
 function warm(){if(undo){undo();undo=null}if(warmAt<jobs.length)undo=jobs[warmAt++]();else{warmed=true;scene.remove(WG)}}
 /* ---------- the dated look ---------- */
 const SECS=[['Fire',[0,11]],['Ice',[1]],['Storm',[2,9,8]],['Nature',[4,3,10]],['Stone',[5]]],secAt=SECS.map(q=>q[1][0]),setSec=k=>{const l=SECS[k][1];if(l.includes(S.spell))secAt[k]=S.spell;else if(!known(secAt[k]))secAt[k]=l.find(known)??l[0]};
-const pixels=async()=>{const names=Object.keys(ic);await Promise.all(names.map(k=>new Promise(done=>{const im=new Image();im.onload=()=>{const N0=22,big=document.createElement('canvas');big.width=big.height=N0*4;const b=big.getContext('2d');b.drawImage(im,4,4,N0*4-8,N0*4-8);const B=b.getImageData(0,0,N0*4,N0*4).data,c=document.createElement('canvas');c.width=c.height=N0;const q=c.getContext('2d'),o=q.createImageData(N0,N0),A=o.data;
+const pixels=async(N0=22,OUT=PIX)=>{const names=Object.keys(ic);await Promise.all(names.map(k=>new Promise(done=>{const im=new Image();im.onload=()=>{const big=document.createElement('canvas');big.width=big.height=N0*4;const b=big.getContext('2d');b.drawImage(im,4,4,N0*4-8,N0*4-8);const B=b.getImageData(0,0,N0*4,N0*4).data,c=document.createElement('canvas');c.width=c.height=N0;const q=c.getContext('2d'),o=q.createImageData(N0,N0),A=o.data;
  for(let y=0;y<N0;y++)for(let x=0;x<N0;x++){let r0=0,g=0,bb=0,a=0;for(let j=0;j<4;j++)for(let i=0;i<4;i++){const k4=((y*4+j)*N0*4+x*4+i)*4,w=B[k4+3];r0+=B[k4]*w;g+=B[k4+1]*w;bb+=B[k4+2]*w;a+=w}const k2=(y*N0+x)*4;if(a>1700){/* fewer, duller colours, lit from the top left */const m=(r0+g+bb)/3/a,l=(1.06-(x+y)/N0*.17),f=v=>Math.min(255,Math.round((v/a*.8+m*.2)*l/20)*20);A[k2]=f(r0);A[k2+1]=f(g);A[k2+2]=f(bb);A[k2+3]=255}}
  const solid=(x,y)=>x>=0&&y>=0&&x<N0&&y<N0&&A[(y*N0+x)*4+3]===255&&A[(y*N0+x)*4]+A[(y*N0+x)*4+1]+A[(y*N0+x)*4+2]>0,edge=[];for(let y=0;y<N0;y++)for(let x=0;x<N0;x++)if(!solid(x,y)&&(solid(x-1,y)||solid(x+1,y)||solid(x,y-1)||solid(x,y+1)))edge.push((y*N0+x)*4);for(const e of edge){A[e]=20;A[e+1]=15;A[e+2]=10;A[e+3]=255}
- q.putImageData(o,0,0);PIX[k]=c.toDataURL();done()};im.onerror=done;im.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 32 32" fill="none">${ic[k]}</svg>`)})))};
+ q.putImageData(o,0,0);OUT[k]=c.toDataURL();done()};im.onerror=done;im.src='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88" viewBox="0 0 32 32" fill="none">${ic[k]}</svg>`)})))};
 {const c=document.createElement('canvas');c.width=c.height=32;const q=c.getContext('2d');for(let i=0;i<210;i++){q.fillStyle=R()<.5?'#0000001c':'#ffffff10';q.fillRect(Math.floor(R()*16)*2,Math.floor(R()*16)*2,R()<.3?4:2,2)}document.documentElement.style.setProperty('--grit',`url(${c.toDataURL()})`)}
 const blobM=new T.InstancedMesh((()=>{const g=new T.CircleGeometry(1,9);g.rotateX(-Math.PI/2);return g})(),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.3,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}),40),BO=new T.Object3D();blobM.frustumCulled=false;blobM.visible=false;scene.add(blobM);
 function blobs(){let n=0;const put2=(x,z,k)=>{if(n>39||Math.hypot(x-P.x,z-P.z)>34)return;BO.position.set(x,ht(x,z)+.05,z);BO.scale.setScalar(k);BO.updateMatrix();blobM.setMatrixAt(n++,BO.matrix)};if(!P.tree)put2(P.x,P.z,.42);for(const f of[farmer,wilf])if(f.on)put2(f.x,f.z,.42);for(const h of hens)put2(h.x,h.z,(h.v>2&&h.v<8?.7:h.v===8?1.2:.36)*h.s);blobM.count=n;blobM.instanceMatrix.needsUpdate=true}
@@ -1282,7 +1256,22 @@ function fire(i){if(P.dead||scn||!playing)return;if(P.hen>0)return toast('Chicke
  if(cds[i]>0)return;if(P.mp<s.mp)return toast('Not enough mana');if(s.self)return self(i);const e=foe();if(!e)return toast('Nothing close enough to attack');if(P.tgt!==e){P.path=[];P.rep=0}P.tgt=e;P.next=i;P.ping=.35;if(!P.lastCast)P.cd=Math.min(P.cd,.2);beep(420,520,.05,'sine',.05)}
 let btns=[],barSig='';const sigOf=()=>PAIRS.map(p=>p.map(i=>+has(i)).join('')).join();
 const INKRING='<svg class="ring" viewBox="0 0 56 52" aria-hidden="true"><path pathLength="1" d="M33 4C15 0 3 12 3 26C3 42 17 50 31 48C46 46 54 34 53 22C52 10 40 3 24 4"/></svg>',inkOf=i=>{const m=icon(i);return m+m},HOLDMS=300,PEEKMS=90;let wasKnown=null;
-function barOld(){const w=$('spells');w.className='row hold';spB=[];barSig=sigOf();const now=new Set(PAIRS.flat().filter(has)),fresh1=i=>wasKnown&&now.has(i)&&!wasKnown.has(i);
+/* the small book: the first spells along the top, the ones they turn into when held along the bottom. Either can be pressed */
+const tipFor=i=>{if(i==='eat')return`Eat <i>${S.bag.meal+S.bag.roast} left</i>`;if(i==='drink')return`Tonic <i>${S.bag.tonic} left</i>`;const q=SP[i];return known(i)?`${q.n}${q.mp?` <i class="${P.mp<q.mp?'no':''}">${q.mp} mana</i>`:''}`:`<i class="no">${lack(i)}</i>`};
+let tipT=0;function tipAt(html,el,low){const t=$('tip');clearTimeout(tipT);t.innerHTML=html;t.hidden=false;const q=el.getBoundingClientRect(),B=(low||$('spells')).getBoundingClientRect(),w=t.offsetWidth/2+4;t.style.left=clamp(q.left+q.width/2,w,innerWidth-w)+'px';t.style.bottom=innerHeight-B.top+5+'px'}
+const tipOff=(ms=0)=>{clearTimeout(tipT);if(!ms)$('tip').hidden=true;else tipT=setTimeout(()=>$('tip').hidden=true,ms)};
+function barSmall(){const w=$('spells');w.className='row hold';spB=[];barSig=sigOf();const now=new Set(PAIRS.flat().filter(has)),was=wasKnown;wasKnown=now;
+ const cell=(i,k)=>`<button class="mb${has(i)?'':' lock'}${was&&now.has(i)&&!was.has(i)?' inked':''}" data-u="${i}" aria-label="${has(i)?nm(i):`${nm(i)}, not learned yet`}"><span class="ic">${inkOf(i)}</span>${INKRING}${k!=null?`<kbd>${k+1}</kbd>`:''}</button>`;
+ w.innerHTML=PAIRS.map((p,k)=>cell(p[0],k)).join('')+PAIRS.map(p=>cell(p[1])).join('');btns=[...w.querySelectorAll('.mb')];
+ btns.forEach((b,n)=>{const u=pid(b.dataset.u),mate=n<6?btns[n+6]:null,h=mate&&has(PAIRS[n][1])?PAIRS[n][1]:null;if(h!=null)b.dataset.h=h;let t=null,p=null;b.oncontextmenu=e=>e.preventDefault();
+  b.up=run=>{if(t==null)return;clearTimeout(t);clearTimeout(p);t=null;mate.classList.remove('holding');tipOff(500);if(run)use(u)};
+  b.down=()=>{if(t!=null)return;if(h==null){use(u);return}p=setTimeout(()=>{mate.classList.add('holding');tipAt(tipFor(h),mate)},PEEKMS);t=setTimeout(()=>{t=null;mate.classList.remove('holding');tipOff(600);use(h)},HOLDMS+PEEKMS)};
+  b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}tipAt(tipFor(u),b);b.down();if(h==null&&e.pointerType!=='mouse')tipOff(700)};b.onpointerup=()=>b.up(true);b.onpointercancel=()=>b.up(false);
+  b.onpointerenter=e=>{if(e.pointerType==='mouse')tipAt(tipFor(u),b)};b.onpointerleave=e=>{if(e.pointerType==='mouse')tipOff()};b.onkeydown=e=>{if(e.key==='Enter'&&!e.repeat)use(u)}});barTick()}
+function tickSmall(){for(const b of btns){const i=pid(b.dataset.u),L=b.classList,poor=i==='eat'?!(S.bag.meal+S.bag.roast):i==='drink'?!S.bag.tonic:known(i)&&P.mp<SP[i].mp,w=typeof i==='number'&&i&&cds[i]>0?clamp(cds[i]/SP[i].cd,0,1):0;L.toggle('poor',poor||P.hen>0||!!P.tree);L.toggle('wait',w>0);L.toggle('next',P.next!=null&&P.next===i);
+ const im=b.querySelector('.ic').lastElementChild,c=`inset(${(w*100).toFixed(0)}% 0 0 0)`;if(im&&im.ck!==c){im.ck=c;im.style.clipPath=c}}}
+for(const [id,t] of[['bBag','Bag'],['bSk','Skills']]){const b=$(id);b.addEventListener('pointerenter',e=>{if(SMALL&&e.pointerType==='mouse')tipAt(`${t} <i>${t[0]==='B'?'B':'L'}</i>`,b,b)});b.addEventListener('pointerleave',()=>tipOff());b.addEventListener('click',()=>tipOff())}
+function barOld(){if(SMALL)return barSmall();const w=$('spells');w.className='row hold';spB=[];barSig=sigOf();const now=new Set(PAIRS.flat().filter(has)),fresh1=i=>wasKnown&&now.has(i)&&!wasKnown.has(i);
  /* a page spot leads with whichever of its two you know. The other one sits beside it, small */
  w.innerHTML=PAIRS.map(([a,b],k)=>{const u=has(a)||!has(b)?a:b,h=has(a)&&has(b)?b:null;return`<button class="mb${has(u)?'':' lock'}${fresh1(u)&&u!==h?' inked':''}${h!=null?' has':''}${h!=null&&fresh1(h)?' folded':''}" data-u="${u}" ${h!=null?`data-h="${h}"`:''} aria-label="${has(u)?nm(u):`${nm(u)}, not learned yet`}${h!=null?`, hold for ${nm(h)}`:''}"><span class="ic">${inkOf(u)}</span><b>${nm(u)}</b>${INKRING}${h!=null?`<span class="mini">${icon(h)}</span>`:''}<kbd>${k+1}</kbd></button>`}).join('');wasKnown=now;
  btns=[...w.querySelectorAll('.mb')];
@@ -1294,13 +1283,13 @@ function barOld(){const w=$('spells');w.className='row hold';spB=[];barSig=sigOf
   b.down=down;b.up=up;b.onpointerdown=e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}down()};b.onpointerup=()=>up(true);b.onpointercancel=()=>up(false);
   b.onkeydown=e=>{if(e.key==='Enter'&&!e.repeat)use(u)}}
  barTick()}
-function barTick(){if(sigOf()!==barSig)return barOld();
+function barTick(){if(sigOf()!==barSig)return barOld();if(SMALL)return tickSmall();
  const no=q=>q==='eat'?!(S.bag.meal+S.bag.roast):q==='drink'?!S.bag.tonic:known(q)&&P.mp<SP[q].mp,left=q=>typeof q==='number'&&q&&cds[q]>0?clamp(cds[q]/SP[q].cd,0,1):0;
  for(const b of btns){const u=pid(b.dataset.u),h=b.dataset.h==null?null:pid(b.dataset.h);b.show(h!=null&&(b.peeking||P.next===h||b.linger>time)?h:u);const i=b.shown,w=left(i),L=b.classList;L.toggle('poor',no(i)||P.hen>0||!!P.tree);L.toggle('wait',w>0);L.toggle('next',P.next!=null&&P.next===i);
   /* the ink comes back from the bottom up */const im=b.querySelector('.ic').lastElementChild;if(im){const c=`inset(${(w*100).toFixed(0)}% 0 0 0)`;if(im.ck!==c){im.ck=c;im.style.clipPath=c}}
   if(h!=null){const o=i===u?h:u;b.querySelector('.mini').classList.toggle('off',no(o)||left(o)>0)}}}
 /* the bag as a tray of slots; choose one to see what it is */
-bag=function(){flyShut();const l=Object.keys(NAME).filter(k=>S.bag[k]),bk=S.books,cells=[...bk.map(i=>`<button class="it" data-read="${i}" aria-label="Book of ${SP[i].n}"><span class="tome" style="background:${COVER[i]}">${svg(SP[i].i)}</span></button>`),...l.map(k=>`<button class="it" data-k="${k}" title="${NAME[k]}" aria-label="${NAME[k]}">${svg(k)}<em>${S.bag[k]}</em></button>`)];while(cells.length<20||cells.length%5)cells.push('<div class="it"></div>');
+bag=function(){flyShut();const l=Object.keys(NAME).filter(k=>S.bag[k]),bk=S.books,cells=[...bk.map(i=>`<button class="it" data-read="${i}" aria-label="Book of ${SP[i].n}"><span class="tome" style="background:${COVER[i]}">${svg(SP[i].i)}</span></button>`),...l.map(k=>`<button class="it" data-k="${k}" title="${NAME[k]}" aria-label="${NAME[k]}">${svg(k)}<em>${S.bag[k]}</em></button>`)];const row=SMALL?7:5;while(cells.length<(SMALL?row*4:20)||cells.length%row)cells.push('<div class="it"></div>');
  const s=sheet(`${X}<button class="side" id="toGear">${svg('robe')}Gear</button><h2>Bag</h2><div class="grid">${cells.join('')}</div><p id="what" style="margin:8px 0 0;min-height:24px">${bk.length?'There is a book to read.':'Tap a thing to look at it.'}</p><div id="use"></div><p style="margin:12px 0 0">Robe dye</p><div class="dye">${DYES.map((d,i)=>`<button data-d="${i}" class="${S.dye===i?'on':''}" style="background:${d[1]}" aria-label="${d[0]}" ${i===4&&!S.gold?'disabled':''}></button>`).join('')}</div>${S.gold?'':'<p style="margin-top:8px"><small>Beat Brigadier Cluck to earn golden dye.</small></p>'}`);$('toGear').onclick=()=>gear();
  s.querySelectorAll('[data-read]').forEach(b=>b.onclick=()=>{const i=+b.dataset.read;convo(`Book of ${SP[i].n}`,[[`${SP[i].t}. The pages crumble as you finish the last line.`,'Learn it']],()=>{S.books=S.books.filter(q=>q!==i);learn(i);puff(P.x,ht(P.x,P.z)+1.400,P.z,PAL[i],34,2.600,.1,-1)})});
  s.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,food=k==='meal'||k==='roast';s.querySelectorAll('.it').forEach(q=>q.classList.toggle('sel',q===b));$('what').textContent=`${NAME[k]}. `+({raw:'Roast it at the fire, with a log.',joint:'Roast it at the fire, with a log.',log:'For fires and crafting.',herb:'Two make a mana tonic at the fire.',tonic:'Gives back mana.',gorse:'Takes the edge off a small hurt.'}[k]||(food?'Heals you.':'For crafting.'));const w=food?'Eat':k==='tonic'?'Drink':k==='gorse'?'Use':'';$('use').innerHTML=w?`<button class="go" style="margin-top:4px">${w}</button>`:'';const u=$('use').firstChild;if(u)u.onclick=()=>{if(food)eat();else if(k==='tonic')drink();else if(P.hp>=maxHp())return toast('You are not sore enough for gorse');else{S.bag.gorse--;P.hp=Math.min(maxHp(),P.hp+5);say(P,'+5','#e8cf7a');sfx.pick();save();hud()}bag();const n=s.querySelector(`[data-k=${k}]`);if(n)n.click()}});
@@ -1308,7 +1297,7 @@ bag=function(){flyShut();const l=Object.keys(NAME).filter(k=>S.bag[k]),bk=S.book
 book=function(){flyShut();sheet(`${X}<h2>Spellbook</h2>${SECS.map(([n,l])=>`<h3>${n}</h3>`+l.map(i=>{const q=SP[i],ok=known(i);return`<div class="gr${ok?'':' dim'}" style="grid-template-columns:40px 1fr">${svg(q.i)}<div>${q.n}<small>${q.t}. ${q.d?`${q.d[0]} to ${q.d[1]} damage. `:''}${price(q)}</small>${ok?'':`<small style="color:#d9a84a">${lack(i)}</small>`}</div></div>`}).join('')).join('')}`)};
 book=function(){flyShut();const s=sheet(`${X}<h2>Spellbook</h2><p><small>You throw Cinder by yourself. Press any other spell to cast it once.</small></p>${PAIRS.slice(0,5).map(([a,b])=>[a,b].map((i,k)=>{const q=SP[i],ok=known(i),how=!ok?`<small class="how">${lack(i)}</small>`:`<small class="how">${k&&known(a)?`Hold ${SP[a].n}`:'Tap'}</small>`;return`<div class="gr${ok?'':' dim'}" style="grid-template-columns:40px 1fr${k?';border-top:0;padding-left:26px':''}">${svg(q.i)}<div>${q.n}<small>${q.t}. ${q.d?`${q.d[0]} to ${q.d[1]} damage. `:''}${price(q)}</small>${how}</div></div>`}).join('')).join('')}`);s.classList.add('paper')};
 $('bBag').onclick=()=>bag();$('bBook').onclick=()=>book();for(const b of['bSk'])$(b).addEventListener('click',flyShut);cv.addEventListener('pointerdown',flyShut);
-sun.castShadow=false;smooth=false;blobM.visible=true;scene.fog.near=23.4;scene.fog.far=56;cam.far=58;lookUp=true;size();drawBar();hud();const cornerPics=()=>{$('bSk').innerHTML=svg('scroll')+'Skills<kbd>L</kbd>';$('bBag').innerHTML=svg('bag')+'Bag<kbd>B</kbd>'};cornerPics();pixels().then(()=>{drawBar();hud();cornerPics()});if(document.fonts)["20px 'Jersey 15'","20px 'Jacquard 24'"].forEach(f=>document.fonts.load(f).catch(()=>{}));
+sun.castShadow=false;smooth=false;blobM.visible=true;scene.fog.near=23.4;scene.fog.far=56;cam.far=58;lookUp=true;size();drawBar();hud();const cornerPics=()=>{if(SMALL){for(const [b,k] of[['bSk','scroll'],['bBag','bag']])$(b).innerHTML=PIXL[k]?`<img class="px" alt="" src="${PIXL[k]}">`:svg(k);return}$('bSk').innerHTML=svg('scroll')+'Skills<kbd>L</kbd>';$('bBag').innerHTML=svg('bag')+'Bag<kbd>B</kbd>'};cornerPics();Promise.all([pixels(),pixels(34,PIXS),pixels(42,PIXL)]).then(()=>{drawBar();hud();cornerPics()});if(document.fonts)["20px 'Jersey 15'","20px 'Jacquard 24'"].forEach(f=>document.fonts.load(f).catch(()=>{}));
 /* ---------- Pixel demo: her magic redrawn plainly. Few pieces, flat dull colours, eight pictures a second, nothing that glows ---------- */
 const jerk=t=>Math.floor(t*8)/8,DULL=['#b3a0b8','#85708f','#5d4a68','#3a2f42','#6f5a55'],BRIGHT=PAL[11].slice(),RED12=PAL[12].slice(),flatM=new T.MeshBasicMaterial({vertexColors:true}),
 /* each face gets one flat shade, lit from the upper left */
@@ -1385,11 +1374,13 @@ function sheetPic(kind){if(SPIC.has(kind))return SPIC.get(kind);let sd=11+kind.l
  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(8,ren.capabilities.getMaxAnisotropy());t.encoding=T.LinearEncoding;SPIC.set(kind,t);return t}
 function bake(){const wall=(x,z)=>{let n=0;for(const [a,b] of[[-.5,-.5],[.5,-.5],[-.5,.5],[.5,.5]]){const X=x+a,Z=z+b;if(Math.max(Math.abs(X),Math.abs(Z))<42&&isB(X,Z)&&Math.hypot(X-POND.x,Z-POND.z)>6.5)n++}return n/4},
   wallK=(x,z)=>{let m=wall(x,z)*2;for(const [a,b] of[[1,0],[-1,0],[0,1],[0,-1]])m+=wall(x+a,z+b)*.5;return 1-.24*Math.min(1,m/2.2)},
-  slope=(x,z)=>new T.Vector3((ht(x-1,z)-ht(x+1,z))*1.6,1,(ht(x,z-1)-ht(x,z+1))*1.6).normalize();for(const m of GRO){const g=m.geometry.attributes,p=g.position,n=g.normal,c=g.color;for(let i=0;i<p.count;i++){const x=Math.round(p.getX(i)),z=Math.round(p.getZ(i)),v=slope(x,z),k=wallK(x,z);n.setXYZ(i,v.x,v.y,v.z);c.setXYZ(i,c.getX(i)*k,c.getY(i)*k,c.getZ(i)*k)}n.needsUpdate=c.needsUpdate=true}
+  slope=(x,z)=>new T.Vector3((ht(x-1,z)-ht(x+1,z))*1.6,1,(ht(x,z-1)-ht(x,z+1))*1.6).normalize();for(const m of GRO){const g=m.geometry.attributes,p=g.position,n=g.normal,c=g.color;for(let i=0;i<p.count;i++){const x=Math.round(p.getX(i)),z=Math.round(p.getZ(i)),v=slope(x,z),k=wallK(x,z)*(.86+.2*noise(x*.31+9,z*.31+9)+.08*noise(x*.95,z*.95));n.setXYZ(i,v.x,v.y,v.z);c.setXYZ(i,c.getX(i)*k,c.getY(i)*k,c.getZ(i)*k)}n.needsUpdate=c.needsUpdate=true}
  glass=new T.Mesh(new T.PlaneGeometry(.68,.6),new T.MeshBasicMaterial({color:C('#2c2a24').clone()}));glass.position.set(.22,1.35,1.872);COT.add(glass)}
 let FARV=0;function setFar(v){FARV=v;zoom=[10.5,15.5,21][v];pitch=[.72,.8,.88][v];scene.fog.far=[56,66,78][v];cam.far=[58,68,80][v];cam.updateProjectionMatrix()}
-function setSurf(v){SURF=v;for(const [m,n] of TUFT)m.count=Math.ceil(n*[1,.45,.7,.8,.3][v]);scene.fog.near=v?29+v:25;smooth=!!v&&ren.capabilities.isWebGL2;if(v===2||v===3){const k=v===2?'paint':'real';SUNI.tG.value=sheetPic(k+'G');SUNI.tD.value=sheetPic(k+'D')}$('gl').style.imageRendering=v?'auto':'';size.surf=v;size();fitT()}
-setSurf(2);setFar(1);bake();sun.castShadow=true;dayGo(0);
+function both(k){const px=n=>{const c=sheetPic(k+n).image;return c.getContext('2d').getImageData(0,0,c.width,c.height)},a=px('G'),b=px('D'),n=a.width,d=new Uint8Array(n*n*4),w=(q,i)=>clamp(127.5+(q[i]/Math.max(1,q[i+1])-1)*425,0,255);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=(y*n+x)*4,o=((n-1-y)*n+x)*4;d[o]=a.data[i+1];d[o+1]=w(a.data,i);d[o+2]=b.data[i+1];d[o+3]=w(b.data,i)}
+ const t=new T.DataTexture(d,n,n,T.RGBAFormat);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=PC?4:2;t.needsUpdate=true;return t}
+function setSurf(v){SURF=v;for(const [m,n] of TUFT)m.count=Math.ceil(n*[1,.45,.7,.8,.3][v]);scene.fog.near=v?29+v:25;smooth=!!v&&ren.capabilities.isWebGL2;if(v===2||v===3){const k=v===2?'paint':'real';SUNI.tG.value=both(k)}$('gl').style.imageRendering=v?'auto':'';size.surf=v;size();fitT()}
+setSurf(2);setFar(PC?2:1);bake();sun.castShadow=true;dayGo(0);
 const play=()=>{playing=true;yaw=-.2;$('title').hidden=true;$('dock').style.visibility=$('top').style.visibility='';try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume()}catch(e){}if(!had)toast('Tap Bryony, under the "!"')};
 if(PC)$('how').textContent='Click to walk, fight and gather, or move with WASD. Drag or press Q and E to turn. Scroll to zoom. Space attacks, F picks up and uses.';
 title();$('files').onclick=files;$('start').onclick=async()=>{shut();if(cloud.hold)return;if(cloud.state==='ask'){if(!await folder.allow())toast('Saving in this browser only this time');title();if(cloud.hold)return}play()};setTimeout(ready,5000);cloud.start();
