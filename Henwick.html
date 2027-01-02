@@ -128,6 +128,8 @@ kbd{display:none}
 @media(min-width:700px) and (min-height:560px){.sm #bBag{left:auto;right:calc(var(--bw) + 26px)}}
 @media(hover:hover) and (pointer:fine){.sm #bBook:hover span{transform:none}.sm .mb:hover .ic{filter:brightness(1.12)}}
 .dt.sm #bars .bar{height:20px;margin-bottom:3px}.dt.sm #bars .bar b{font-size:15px;line-height:16px}.sm #bars{width:min(44vw,150px)}.dt.sm #bars{width:min(44vw,150px)}
+/* Some browsers skip drawing the game behind a solid window, but get it upside down and leave a blank hole elsewhere. A hair under solid stops them skipping anything */
+.sheet{opacity:.999}
 </style></head><body class="dt sm">
 <canvas id="gl"></canvas><canvas id="ov"></canvas>
 <div id="top"><div id="bars"><div class="bar" id="hp"><i></i><b></b></div><div class="bar" id="mp"><i></i><b></b></div></div><div id="quest"></div></div>
